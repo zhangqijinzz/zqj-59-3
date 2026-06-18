@@ -14,6 +14,14 @@ export default function CoinHistory() {
     verifyConsistency(coins);
   }, [coins, verifyConsistency]);
 
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/");
+    }
+  };
+
   const totalIncome = records
     .filter((r) => r.amount > 0)
     .reduce((sum, r) => sum + r.amount, 0);
@@ -25,7 +33,7 @@ export default function CoinHistory() {
     <div className="container mx-auto px-4 py-6 sm:py-8 max-w-2xl">
       <div className="flex items-center gap-3 mb-6">
         <button
-          onClick={() => navigate("/")}
+          onClick={handleBack}
           className="p-2 bg-white rounded-full shadow-soft hover:bg-gray-50 btn-bounce"
         >
           <ArrowLeft size={20} className="text-gray-600" />
