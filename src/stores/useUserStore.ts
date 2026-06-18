@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { getStorage, setStorage, getTodayString } from "@/utils/storage";
+import { useCoinStore } from "@/stores/useCoinStore";
 
 interface UserState {
   nickname: string;
@@ -11,8 +12,8 @@ interface UserState {
   safetyBadges: string[];
   setNickname: (name: string) => void;
   setMood: (mood: string) => void;
-  addCoins: (amount: number) => void;
-  spendCoins: (amount: number) => boolean;
+  addCoins: (amount: number, description?: string) => void;
+  spendCoins: (amount: number, description?: string) => boolean;
   checkIn: () => boolean;
   addSafetyBadge: (badge: string) => void;
   hasBadge: (badge: string) => boolean;
@@ -54,17 +55,19 @@ export const useUserStore = create<UserState>((set, get) => {
       saveToStorage({ ...get(), mood });
     },
 
-    addCoins: (amount) => {
+    addCoins: (amount, description = "金币调整") => {
       const newCoins = get().coins + amount;
       set({ coins: newCoins });
       saveToStorage({ ...get(), coins: newCoins });
+      useCoinStore.getState().addRecord(amount, description, newCoins);
     },
 
-    spendCoins: (amount) => {
+    spendCoins: (amount, description = "金币支出") => {
       if (get().coins < amount) return false;
       const newCoins = get().coins - amount;
       set({ coins: newCoins });
       saveToStorage({ ...get(), coins: newCoins });
+      useCoinStore.getState().addRecord(-amount, description, newCoins);
       return true;
     },
 
@@ -105,6 +108,10 @@ export const useUserStore = create<UserState>((set, get) => {
         streakDays: newStreak,
         coins: newCoins,
       });
+
+      useCoinStore
+        .getState()
+        .addRecord(bonusCoins, `每日签到（连续${newStreak}天）`, newCoins);
 
       return true;
     },

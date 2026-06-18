@@ -20,12 +20,12 @@ export default function Messenger() {
 
   const handleVoiceSend = (voiceData: string) => {
     sendMessage("voice", voiceData);
-    addCoins(5);
+    addCoins(5, "发送语音消息");
   };
 
   const handleDrawingSend = (drawingData: string) => {
     sendMessage("drawing", drawingData);
-    addCoins(5);
+    addCoins(5, "发送绘画作品");
   };
 
   const tabs = [

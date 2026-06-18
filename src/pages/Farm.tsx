@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowLeft, Gift } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import FarmGrid from "@/components/farm/FarmGrid";
 import Toolbar from "@/components/farm/Toolbar";
@@ -7,7 +7,7 @@ import StatusPanel from "@/components/farm/StatusPanel";
 import SeedSelector from "@/components/farm/SeedSelector";
 import { useFarmStore, ToolType } from "@/stores/useFarmStore";
 import { useUserStore } from "@/stores/useUserStore";
-import { Crop } from "@/data/mockCrops";
+import { Crop, getCropById } from "@/data/mockCrops";
 
 export default function Farm() {
   const navigate = useNavigate();
@@ -101,7 +101,7 @@ export default function Farm() {
           showMessage("这块地已经有作物啦！");
           return;
         }
-        if (!spendCoins(selectedCrop.seedPrice)) {
+        if (!spendCoins(selectedCrop.seedPrice, `购买${selectedCrop.name}种子`)) {
           showMessage("金币不够啦～");
           return;
         }
@@ -139,7 +139,7 @@ export default function Farm() {
           showMessage("已经施过肥啦～");
           return;
         }
-        if (!spendCoins(15)) {
+        if (!spendCoins(15, "给作物施肥")) {
           showMessage("金币不够啦～");
           return;
         }
@@ -147,18 +147,20 @@ export default function Farm() {
         showMessage("施肥成功！✨");
         break;
 
-      case "harvest":
+      case "harvest": {
         if (plot.stage !== "mature") {
           showMessage("还没成熟呢，再等等～");
           return;
         }
         const earnings = harvestPlot(plotId);
         if (earnings > 0) {
-          addCoins(earnings);
+          const cropInfo = getCropById(plot.crop!);
+          addCoins(earnings, `收获${cropInfo?.name || "作物"}`);
           setShowHarvestSuccess({ amount: earnings, crop: plot.crop! });
           setTimeout(() => setShowHarvestSuccess(null), 2000);
         }
         break;
+      }
     }
 
     setSelectedPlotId(plotId);

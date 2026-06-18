@@ -91,7 +91,7 @@ export default function Safety() {
         if (nextNode.isEnding && nextNode.endingType === "good" && currentStory) {
           if (!hasBadge(currentStory.badge)) {
             addSafetyBadge(currentStory.badge);
-            addCoins(50);
+            addCoins(50, `通关故事：${currentStory.title}`);
             setEarnedBadge(true);
           }
         }

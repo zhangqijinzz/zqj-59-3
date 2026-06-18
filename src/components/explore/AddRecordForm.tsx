@@ -46,7 +46,7 @@ export default function AddRecordForm({ category, onClose }: AddRecordFormProps)
       tags,
     });
 
-    addCoins(10);
+    addCoins(10, "添加探索记录");
     onClose();
   };
 

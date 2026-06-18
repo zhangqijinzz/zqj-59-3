@@ -1,9 +1,10 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Home, Bird, Sprout, Shield, Compass, Coins } from "lucide-react";
 import { useUserStore } from "@/stores/useUserStore";
 
 export default function Header() {
   const location = useLocation();
+  const navigate = useNavigate();
   const { nickname, avatar, coins } = useUserStore();
 
   const navItems = [
@@ -47,10 +48,14 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 bg-wheat-100 px-3 py-1.5 rounded-full">
+            <button
+              onClick={() => navigate("/coins")}
+              className="flex items-center gap-1.5 bg-wheat-100 px-3 py-1.5 rounded-full hover:bg-wheat-200 transition-colors btn-bounce"
+              title="查看金币明细"
+            >
               <Coins size={18} className="text-wheat-500" />
               <span className="font-medium text-wheat-700 text-sm">{coins}</span>
-            </div>
+            </button>
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 bg-field-100 rounded-full flex items-center justify-center text-xl">
                 {avatar}
